@@ -5,28 +5,22 @@ class Solution {
         for(int i=0;i<n;i++)
         {
             int num = nums[i];
-            if(map.get(num)==null)
-            {
-                map.put(num,1);
-            }
-            else{
-                map.put(num,map.get(num)+1);
-            }
+            map.put(num,map.getOrDefault(num,0)+1);
         }
         TreeMap<Integer,Integer> sortedMap = new TreeMap<>((a,b)->{
-            int diff = map.get(b) - map.get(a);
-            if(diff==0) return a-b;
+            int diff = Integer.compare(map.get(b),map.get(a));
+            if(diff==0) return Integer.compare(b,a);
             return diff;
         });
-
         sortedMap.putAll(map);
+        int i = 0;
         int[] ans = new int[k];
-        int ind=0;
-        for(int num:sortedMap.keySet()){
-            if(ind==k) break;
-            ans[ind] = num;
-            ind++;
-        }
+        for(int key:sortedMap.keySet())
+        {
+            if(i==k) break;
+            ans[i] = key;
+            i++;
+        }   
         return ans;
     }
 }
