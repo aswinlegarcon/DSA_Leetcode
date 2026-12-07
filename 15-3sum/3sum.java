@@ -2,9 +2,10 @@ class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
         int n = nums.length;
         Arrays.sort(nums);
-        HashSet<List<Integer>> triplets = new HashSet<>();
-        for(int i=0;i<n;i++)
+        List<List<Integer>> triplets = new ArrayList<>();
+        for(int i=0;i<n-1;i++)
         {
+            if(i>0 && nums[i] == nums[i-1]) continue;
             int j = i+1;
             int k = n-1;
             int firstNum = nums[i];
@@ -20,11 +21,15 @@ class Solution {
                     lst.add(secondNum);
                     lst.add(thirdNum);
                     triplets.add(lst);
+                    k--;
+                    j++;
+                    while(j<k && nums[j] == nums[j-1]) j++;
+                    while(k>j && nums[k] == nums[k+1]) k--;
                 }
-                if(sum > 0) k--;
-                else if(sum <= 0) j++; 
+                else if(sum > 0) k--;
+                else if(sum < 0) j++; 
             }
         }
-        return new ArrayList<>(triplets);
+        return triplets;
     }
 }
