@@ -2,25 +2,33 @@ class Solution {
     public int[] topKFrequent(int[] nums, int k) {
         int n = nums.length;
         HashMap<Integer,Integer> map = new HashMap<>();
-        for(int i=0;i<n;i++)
+        for(int num:nums)
         {
-            int num = nums[i];
-            map.put(num,map.getOrDefault(num,0)+1);
+            map.put(num,map.getOrDefault(num,0) + 1);
         }
-        TreeMap<Integer,Integer> sortedMap = new TreeMap<>((a,b)->{
-            int diff = Integer.compare(map.get(b),map.get(a));
-            if(diff==0) return Integer.compare(b,a);
-            return diff;
-        });
-        sortedMap.putAll(map);
-        int i = 0;
-        int[] ans = new int[k];
-        for(int key:sortedMap.keySet())
+        List<Integer>[] hash = new ArrayList[n+1];
+        for(int key:map.keySet())
         {
-            if(i==k) break;
-            ans[i] = key;
-            i++;
-        }   
+            if(map.get(key)==null) continue;
+            int freq = map.get(key);
+            if(hash[freq] == null) 
+            {
+                hash[freq] = new ArrayList<>();
+            }
+            hash[freq].add(key);
+        }
+        int[] ans = new int[k];
+        int ind = 0;
+        for(int i=hash.length-1;i>=0;i--)
+        {
+            if(hash[i]==null) continue;
+            for(int num:hash[i])
+            {
+                ans[ind] = num;
+                ind++;
+                if(ind==k) return ans;
+            }
+        }
         return ans;
     }
 }
