@@ -1,47 +1,57 @@
 class Solution {
     public String minWindow(String s, String t) {
-        int[] hash = new int[128];
-        int m = t.length();
-        int n = s.length();
-
-        for(int i=0;i<m;i++)
+        int n = t.length();
+        HashMap<Character,Integer> map = new HashMap<>();
+        for(int i=0;i<n;i++)
         {
-            hash[t.charAt(i)]++;
+            map.put(t.charAt(i),map.getOrDefault(t.charAt(i),0)+1);
         }
-
-        int l = 0;
+        int m = s.length();
         int r = 0;
-        int cnt = 0;
+        int l = 0;
+        String ans = "";
         int minLen = Integer.MAX_VALUE;
-        int index = -1;
-        while(r<n)
+        HashMap<Character,Integer> newMap = new HashMap<>();
+        while(r<m)
         {
-            if(hash[s.charAt(r)]>0)
+            if(check(map,newMap))
             {
-                cnt = cnt + 1;
-            }
-            hash[s.charAt(r)]--;
-            while(cnt==m)
-            {
-                if(r-l+1 < minLen)
+                int len = r-l;
+                if(len<minLen)
                 {
-                    minLen = r-l+1;
-                    index = l;
+                    minLen = len;
+                    ans = s.substring(l,r);
                 }
-                hash[s.charAt(l)]++;
-                if(hash[s.charAt(l)]>0)
-                {
-                    cnt = cnt - 1;
-                }
+                newMap.put(s.charAt(l),newMap.get(s.charAt(l))-1);
                 l++;
+                continue;
             }
+            newMap.put(s.charAt(r),newMap.getOrDefault(s.charAt(r),0)+1);
             r++;
         }
-        if(index==-1)
+        while(check(map,newMap) && l<m)
         {
-            return "";
+            int len = r-l;
+            if(len<minLen)
+            {
+                minLen = len;
+                ans = s.substring(l,r);
+            }
+            newMap.put(s.charAt(l),newMap.get(s.charAt(l))-1);
+            l++;
         }
-        return s.substring(index,index+minLen);
-        
+        return ans;
+
+    }
+
+    private boolean check(HashMap<Character,Integer> map, HashMap<Character,Integer> newMap)
+    {
+        for(char key:map.keySet())
+        {
+            int required = map.get(key);
+            int available = newMap.getOrDefault(key,0);
+            if(available < required) return false;
+        }
+        return true;
     }
 }
