@@ -1,27 +1,28 @@
 class Solution {
     public List<Integer> findAnagrams(String s, String p) {
-        int size = p.length();
-        int[] hash = new int[26];
-        for(int i=0;i<size;i++)
+        int m = p.length();
+        int[] pHash = new int[26];
+        for(int i=0;i<m;i++)
         {
-            hash[p.charAt(i)-'a']++;
+            pHash[p.charAt(i)-'a']++;
         }
+        int[] sHash = new int[26];
         int n = s.length();
-        List<Integer> ans = new ArrayList<>();
         int l = 0;
         int r = 0;
-        int[] newHash = new int[26];
+        List<Integer> ans = new ArrayList<>();
         while(r<n)
         {
-            newHash[s.charAt(r)-'a']++;
-            if(r-l+1 > size)
+            char c = s.charAt(r);
+            sHash[c-'a']++;
+            if(l<r && r-l+1 > m)
             {
-                newHash[s.charAt(l)-'a']--;
+                sHash[s.charAt(l)-'a']--;
                 l++;
             }
-            if(r-l+1 == size)
-            {    
-                if(Arrays.equals(hash,newHash)) ans.add(l);
+            if(Arrays.equals(pHash,sHash))
+            {
+                ans.add(l);
             }
             r++;
         }
