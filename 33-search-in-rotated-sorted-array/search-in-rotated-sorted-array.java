@@ -6,7 +6,6 @@ class Solution {
         while(l<=r)
         {
             int mid = (l+r)/2;
-            System.out.println(mid);
             if(nums[mid]==target) return mid;
             else if(nums[mid]>nums[r])
             {
