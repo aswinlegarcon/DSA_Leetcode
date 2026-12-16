@@ -1,32 +1,38 @@
 class Solution {
     public int[] topKFrequent(int[] nums, int k) {
         int n = nums.length;
-        HashMap<Integer,Integer> map = new HashMap<>();
+        HashMap<Integer,Integer> numToCnt = new HashMap<>();
         for(int num:nums)
         {
-            map.put(num,map.getOrDefault(num,0) + 1);
+            numToCnt.put(num,numToCnt.getOrDefault(num,0)+1);
         }
-        List<Integer>[] hash = new ArrayList[n+1];
-        for(int key:map.keySet())
+        List<Integer>[] buckets = new ArrayList[n+1];
+        for(int key:numToCnt.keySet())
         {
-            if(map.get(key)==null) continue;
-            int freq = map.get(key);
-            if(hash[freq] == null) 
+            int freq = numToCnt.get(key);
+            if(buckets[freq]==null)
             {
-                hash[freq] = new ArrayList<>();
+                List<Integer> temp = new ArrayList<>();
+                temp.add(key);
+                buckets[freq] = temp; 
             }
-            hash[freq].add(key);
-        }
-        int[] ans = new int[k];
-        int ind = 0;
-        for(int i=hash.length-1;i>=0;i--)
-        {
-            if(hash[i]==null) continue;
-            for(int num:hash[i])
+            else
             {
-                ans[ind] = num;
-                ind++;
-                if(ind==k) return ans;
+                buckets[freq].add(key);
+            }
+        }
+        int ind = 0;
+        int[] ans = new int[k];
+        for(int i=n;i>=0;i--)
+        {
+            if(buckets[i] != null)
+            {
+                for(int num:buckets[i])
+                {
+                    ans[ind] = num;
+                    ind++;
+                    if(ind==k) return ans;
+                }
             }
         }
         return ans;
