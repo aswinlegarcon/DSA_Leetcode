@@ -6,15 +6,15 @@ class Solution {
         for(int i=0;i<n;i++)
         {
             ans[i] = pref;
-            pref *= nums[i];
+            pref = pref*nums[i];
         }
-
-        int suf = 1;
-        for(int i=n-1;i>=0;i--)
+        int suf = nums[n-1];
+        for(int i=n-2;i>=0;i--)
         {
-            ans[i] *= suf;
-            suf *= nums[i];
+            ans[i] = ans[i] * suf;
+            suf = suf*nums[i];
         }
         return ans;
+        
     }
 }
