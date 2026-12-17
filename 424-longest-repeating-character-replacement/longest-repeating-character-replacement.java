@@ -6,6 +6,7 @@ class Solution {
         int[] hash = new int[26];
         int maxFreq = 0;
         int maxLen = 0;
+        
         while(r<n)
         {
             char c = s.charAt(r);
@@ -19,6 +20,7 @@ class Solution {
             maxLen = Math.max(maxLen,(r-l+1));
             r++;
         }
+
         return maxLen;
     }
 }
