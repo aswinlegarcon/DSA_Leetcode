@@ -5,6 +5,7 @@ class Solution {
         int el1 = 0;
         int el2 = 0;
         int n = nums.length;
+        
         for(int i=0;i<n;i++)
         {
             if(count1==0 && nums[i] != el2)
