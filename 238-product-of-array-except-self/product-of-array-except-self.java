@@ -1,4 +1,5 @@
 class Solution {
+
     public int[] productExceptSelf(int[] nums) {
         int n = nums.length;
         int[] ans = new int[n];
@@ -14,7 +15,8 @@ class Solution {
             ans[i] = ans[i] * suf;
             suf = suf*nums[i];
         }
+
         return ans;
-        
     }
+    
 }
