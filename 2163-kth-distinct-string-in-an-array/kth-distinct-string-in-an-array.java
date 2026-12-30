@@ -18,7 +18,6 @@ class Solution {
             if(map.get(s)==1) cntK++;
             if(cntK==k) return s;
         }
-        return "";
-
+         return "";
     }
 }
